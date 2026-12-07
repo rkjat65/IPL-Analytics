@@ -1184,7 +1184,41 @@ map {path} {crickrida_redirect} {
 	"/teams/swaziland-c985df/" "/teams/eswatini-16cc7f/"
 	"/teams/turks-and-caicos-island-02a2b8" "/teams/turks-and-caicos-islands-611bc1/"
 	"/teams/turks-and-caicos-island-02a2b8/" "/teams/turks-and-caicos-islands-611bc1/"
+	"/batting" "/records/men/odi/most-runs/"
+	"/batting/" "/records/men/odi/most-runs/"
+	"/bowling" "/records/men/odi/most-wickets/"
+	"/bowling/" "/records/men/odi/most-wickets/"
+	"/coverage" "/data-coverage/"
+	"/coverage/" "/data-coverage/"
+	"/fielding" "/records/"
+	"/fielding/" "/records/"
+	"/formats" "/records/"
+	"/formats/" "/records/"
+	"/h2h" "/head-to-head/"
+	"/h2h/" "/head-to-head/"
+	"/official" "/records/"
+	"/official/" "/records/"
+	"/overview" "/"
+	"/overview/" "/"
+	"/tournaments" "/world-cup/"
+	"/tournaments/" "/world-cup/"
+	"/venues" "/grounds/"
+	"/venues/" "/grounds/"
 	default ""
 }
 @crickrida_redirect expression `{crickrida_redirect} != ""`
 redir @crickrida_redirect {crickrida_redirect} permanent
+
+# Redirect non-IPL international URLs mistakenly prefixed with /ipl/ or missing a trailing slash (before the legacy app proxy).
+@ipl_intl_match path_regexp ipl_intl_match ^/ipl/matches/([a-z][a-z0-9-]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+)/?$
+redir @ipl_intl_match /matches/{re.ipl_intl_match.1}/ permanent
+@ipl_intl_team path_regexp ipl_intl_team ^/ipl/teams/([a-z0-9-]+-[0-9a-f]{6})/?$
+redir @ipl_intl_team /teams/{re.ipl_intl_team.1}/ permanent
+@ipl_intl_player path_regexp ipl_intl_player ^/ipl/players/([a-z0-9]+(?:-[a-z0-9]+)+)/?$
+redir @ipl_intl_player /players/{re.ipl_intl_player.1}/ permanent
+@noslash_intl_match path_regexp noslash_intl_match ^/matches/([a-z][a-z0-9-]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+)$
+redir @noslash_intl_match /matches/{re.noslash_intl_match.1}/ permanent
+@noslash_intl_team path_regexp noslash_intl_team ^/teams/([a-z0-9-]+-[0-9a-f]{6})$
+redir @noslash_intl_team /teams/{re.noslash_intl_team.1}/ permanent
+@noslash_intl_player path_regexp noslash_intl_player ^/players/([a-z0-9]+(?:-[a-z0-9]+)+)$
+redir @noslash_intl_player /players/{re.noslash_intl_player.1}/ permanent
