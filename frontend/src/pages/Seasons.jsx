@@ -69,7 +69,8 @@ function CustomTooltip({ active, payload, label, unit = '' }) {
 }
 
 export default function Seasons() {
-  const { year } = useParams()
+  const { year: yearParam, half } = useParams()
+  const year = half ? `${yearParam}/${half}` : yearParam   // /seasons/2007/08 is the 2007/08 season
   const navigate = useNavigate()
   const tournament = useTournament()
   const [scopeKey, setScopeKey] = useState('')

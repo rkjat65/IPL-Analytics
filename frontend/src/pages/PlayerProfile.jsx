@@ -68,11 +68,11 @@ export default function PlayerProfile() {
   const [activeTab, setActiveTab] = useState(fromBowling ? 'bowling' : 'batting')
 
   const { data: batting, loading: batLoad, error: batErr } = useFetch(
-    () => getPlayerBatting(decodedName).catch(() => null),
+    () => getPlayerBatting(decodedName).catch((e) => { if (/API error: 404/.test(e?.message || '')) return null; throw e }),
     [decodedName]
   )
   const { data: bowling, loading: bowlLoad, error: bowlErr } = useFetch(
-    () => getPlayerBowling(decodedName).catch(() => null),
+    () => getPlayerBowling(decodedName).catch((e) => { if (/API error: 404/.test(e?.message || '')) return null; throw e }),
     [decodedName]
   )
   const { data: batMatchups, loading: batMatchupsLoad } = useFetch(
@@ -157,6 +157,18 @@ export default function PlayerProfile() {
   )
 
   if (isLoading) return (<>{seoEl}<Loading message={`Loading ${decodedName}'s profile...`} /></>)
+
+  if (!hasBatting && !hasBowling && (batErr || bowlErr)) {
+    // A failed request is not a missing player: say so instead of rendering a "not found" page (soft 404).
+    return (
+      <div className="flex flex-col items-center justify-center py-20 gap-4">
+        {seoEl}
+        <p className="text-text-primary font-heading text-lg">{displayName}</p>
+        <p className="text-text-secondary text-sm">The {tournament.shortName} stats for {decodedName} could not be loaded. Please try again.</p>
+        <button type="button" onClick={() => window.location.reload()} className="text-accent-cyan hover:underline text-sm">Reload</button>
+      </div>
+    )
+  }
 
   if (!hasBatting && !hasBowling) {
     return (

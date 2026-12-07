@@ -85,6 +85,8 @@ export default function App() {
         <Route path="/venues/:venueName" element={<VenueProfile />} />
         <Route path="/seasons" element={<Seasons />} />
         <Route path="/seasons/:year" element={<Seasons />} />
+        {/* Split seasons ("2007/08") reach the router decoded as two segments; without this they fell to NotFound (Search Console: soft 404). */}
+        <Route path="/seasons/:year/:half" element={<Seasons />} />
         <Route path="/players" element={<Players />} />
         <Route path="/players/:playerName" element={<PlayerProfile />} />
         <Route path="/records" element={<Records />} />
