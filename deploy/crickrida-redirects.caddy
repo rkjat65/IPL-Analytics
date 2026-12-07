@@ -202,6 +202,8 @@ map {path} {crickrida_redirect} {
 	"/players/sj-cook-espn-53749/" "/players/sarah-jane-cook/"
 	"/players/sp-daley-0e84e599" "/players/samarie-daley/"
 	"/players/sp-daley-0e84e599/" "/players/samarie-daley/"
+	"/players/tiara-pueye" "/players/t-pueye/"
+	"/players/tiara-pueye/" "/players/t-pueye/"
 	"/players/vijay-mehra-espn-25537" "/players/vijay-mehra-united-arab-emirates-1994-to-1996/"
 	"/players/vijay-mehra-espn-25537/" "/players/vijay-mehra-united-arab-emirates-1994-to-1996/"
 	"/players/waheed-al-balushi-a05f7fda" "/players/waheed-al-balushi/"

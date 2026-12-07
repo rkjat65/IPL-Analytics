@@ -5,6 +5,18 @@ crickrida.com {
 	# and copied here, and is written next to this file by domain.yml.
 	import crickrida-redirects.caddy
 
+	# An archive page asked for without its trailing slash goes straight to the slashed address,
+	# before the legacy app rule below can send it to /ipl/... (e.g. /players/virat-kohli).
+	@archive_page {
+		not path */
+		not path /api/* /app/* /ipl /ipl/* /t20-world-cup /t20-world-cup/* /lake/*
+		file {
+			root /srv/crickrida/site
+			try_files {path}/index.html
+		}
+	}
+	redir @archive_page {path}/ permanent
+
 
 	# The app, its files and its API run in the ipl-analytics container. llms.txt is the archive's:
 	# its build writes one for the whole site (tools/ai_surface.py), with llms-full.txt and the feed.
